@@ -1,0 +1,435 @@
+# 🪟 ShadeSync
+
+> **Smart Curtain Control System** - Control your home's lighting and privacy with intelligent automation
+
+[![React Native](https://img.shields.io/badge/React_Native-0.76-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://reactnative.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-10.7-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Expo](https://img.shields.io/badge/Expo-52.0-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
+---
+
+## 📱 Live Demo Available!
+
+**Control your curtains from anywhere!** Test the web simulator and experience real-time synchronization.
+
+[🌐 Launch Simulator](./simulator.html) | [📖 Documentation](#-getting-started) | [⭐ Star this repo](https://github.com/AngeloRXP/ShadeSync)
+
+---
+
+## 🌟 Project Overview
+
+**ShadeSync** is an innovative IoT solution that brings smart home automation to window treatments. Control curtains remotely, set positions precisely, and manage multiple rooms from a single interface. Built with modern technologies and real-time cloud synchronization, it demonstrates production-ready mobile development skills.
+
+### 🎯 Key Highlights
+
+- **Precise Control** - Adjust curtain position from 0-100% with smooth sliders
+- **Real-time Sync** - Instant updates across mobile app and web control panel
+- **Multi-room Management** - Organize curtains by room type with visual icons
+- **Quick Actions** - One-tap buttons for common positions (Open, 50%, Close)
+- **Professional Design** - Elegant purple/gold theme with intuitive UX
+- **Cloud-first Architecture** - Firebase backend ensures reliability and scalability
+
+### 🏆 Technical Achievements
+
+- Implemented real-time bidirectional synchronization between web and mobile
+- Created smooth slider controls with 10% step increments for precision
+- Designed elegant visual feedback system with color-coded position states
+- Built modular component architecture for easy maintenance and scaling
+- Integrated Firebase Firestore for instant data propagation
+- Developed web simulator for hardware-free testing and demonstration
+
+---
+
+## ✨ Features
+
+### 📱 Mobile Application (iOS/Android)
+
+- **User Authentication**
+  - Secure Firebase Authentication
+  - Email/password with validation
+  - Persistent sessions
+
+- **Smart Dashboard**
+  - System overview with total curtain count
+  - Average position across all curtains
+  - Quick access to all rooms
+  - Real-time status updates
+
+- **Curtain Control**
+  - Precision slider (0-100%, 10% steps)
+  - Quick action buttons (Close, 50%, Open)
+  - Color-coded position indicators:
+    - Gray (0%) = Closed
+    - Gold (1-99%) = Partial
+    - Green (100%) = Open
+  - Individual curtain cards with room icons
+
+- **Curtain Management**
+  - Add curtains with custom names and locations
+  - Room type selection (Living Room, Bedroom, Kitchen, etc.)
+  - Curtain type options (Vertical, Horizontal, Roller)
+  - Visual organization by room
+
+### 🖥️ Web Control Panel
+
+- **Remote Access**
+  - Control all curtains from any browser
+  - User-specific authentication via UID
+  - Real-time position updates
+
+- **Elegant Interface**
+  - Purple gradient design
+  - Smooth animations
+  - Responsive layout
+  - Touch-friendly controls
+
+- **Synchronized Controls**
+  - Sliders match mobile app positions
+  - Instant bidirectional updates
+  - Quick action buttons
+
+### ☁️ Backend Infrastructure
+
+- **Firebase Firestore** - Real-time NoSQL database
+- **Firebase Authentication** - Secure user management
+- **Real-time Listeners** - Sub-second data synchronization
+- **Scalable Architecture** - Ready for production deployment
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend Technologies
+
+| Technology | Purpose | Version |
+|------------|---------|---------|
+| **React Native** | Cross-platform mobile development | 0.76.5 |
+| **Expo** | Development platform & toolchain | ~52.0.0 |
+| **React Navigation** | Screen navigation and routing | Latest |
+| **Formik + Yup** | Form handling & validation | Latest |
+| **React Native Slider** | Position control component | Latest |
+
+### Backend & Database
+
+| Technology | Purpose |
+|------------|---------|
+| **Firebase Auth** | User authentication & management |
+| **Cloud Firestore** | Real-time NoSQL database |
+| **Firebase SDK** | Cloud integration & services |
+
+### Design & Styling
+
+- **Custom Design System** - Purple/gold elegant theme
+- **Platform-specific UI** - Native iOS/Android components
+- **Responsive Layout** - Adapts to all screen sizes
+
+---
+
+## 📸 Screenshots
+
+### 🔐 Authentication
+<div align="center">
+  <img src="./screenshots/1-login.jpg" width="300" alt="Login Screen" />
+</div>
+
+### 🏠 Dashboard
+<div align="center">
+  <img src="./screenshots/2-home.jpg" width="300" alt="Dashboard Overview" />
+</div>
+
+### 🎛️ Curtain Control
+<div align="center">
+  <img src="./screenshots/3-curtains.jpg" width="300" alt="Curtain List with Controls" />
+</div>
+
+### ➕ Add Curtain
+<div align="center">
+  <img src="./screenshots/4-add-curtain.jpg" width="300" alt="Add New Curtain" />
+</div>
+
+### 🌐 Web Control Panel
+<div align="center">
+  <img src="./screenshots/5-simulator.png" width="700" alt="Web Simulator Control Panel" />
+</div>
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
+- **npm** or **yarn** package manager
+- **Expo Go** app - [iOS](https://apps.apple.com/app/expo-go/id982107779) | [Android](https://play.google.com/store/apps/details?id=host.exp.exponent)
+- **Firebase account** - [Sign up free](https://console.firebase.google.com)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/AngeloRXP/ShadeSync.git
+   cd ShadeSync
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Firebase**
+   
+   a. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
+   
+   b. Enable Authentication (Email/Password)
+   
+   c. Create Firestore Database (test mode for development)
+   
+   d. Update `src/services/firebase.js` with your config:
+   ```javascript
+   const firebaseConfig = {
+     apiKey: "YOUR_API_KEY",
+     authDomain: "your-project.firebaseapp.com",
+     projectId: "your-project-id",
+     storageBucket: "your-project.appspot.com",
+     messagingSenderId: "123456789",
+     appId: "your-app-id"
+   };
+   ```
+
+4. **Start the development server**
+   ```bash
+   npx expo start
+   ```
+
+5. **Run on your device**
+   - Scan QR code with Expo Go app
+   - Or press `a` for Android emulator
+   - Or press `i` for iOS simulator
+
+### Web Simulator Setup
+
+1. Open `simulator.html` in a text editor
+2. Update the Firebase config (same credentials as mobile app)
+3. Open `simulator.html` in your browser
+4. Get your UID from Firebase Console → Authentication → Users
+5. Enter UID and click "Load My Curtains"
+6. Control curtains and watch real-time sync with mobile app!
+
+---
+
+## 📖 How It Works
+
+```
+┌──────────────────────┐
+│   Mobile App         │  ← User controls curtains
+│   (React Native)     │  ← Precision sliders (0-100%)
+│                      │  ← Quick action buttons
+└──────────┬───────────┘
+           │
+           ↓ Firebase SDK
+┌──────────────────────┐
+│   Firebase Cloud     │  ← Real-time Database
+│   (Firestore)        │  ← User Authentication
+│                      │  ← Instant Sync (<1 sec)
+└──────────┬───────────┘
+           │
+           ↓ WebSocket Connection
+┌──────────────────────┐
+│   Web Control Panel  │  ← Remote access
+│   (HTML/JavaScript)  │  ← Position sliders
+│                      │  ← Quick controls
+└──────────────────────┘
+```
+
+### Architecture Highlights
+
+- **Real-time Listeners** - `onSnapshot` for instant updates
+- **Optimistic UI** - Immediate feedback on user actions
+- **Bidirectional Sync** - Changes propagate both ways
+- **User Isolation** - Data filtered by `userId`
+- **Scalable Design** - Ready for hundreds of curtains
+
+---
+
+## 🗂️ Project Structure
+
+```
+ShadeSync/
+├── src/
+│   ├── components/              # Reusable UI components
+│   ├── constants/               # Design system
+│   │   ├── colors.js           # Purple/gold palette
+│   │   └── theme.js            # Spacing, fonts, shadows
+│   ├── navigation/              # Navigation setup
+│   │   └── AppNavigator.js     # Stack navigator
+│   ├── screens/                 # Application screens
+│   │   ├── LoginScreen.js      # Authentication
+│   │   ├── HomeScreen.js       # Dashboard overview
+│   │   ├── CurtainsScreen.js   # Curtain list with controls
+│   │   └── AddCurtainScreen.js # Add new curtains
+│   └── services/                # External services
+│       └── firebase.js         # Firebase configuration
+├── assets/                      # Images and icons
+├── screenshots/                 # Documentation images
+├── simulator.html              # Web control panel
+├── App.js                      # Root component
+├── app.json                    # Expo configuration
+└── package.json                # Dependencies
+```
+
+---
+
+## 🔐 Firestore Data Structure
+
+### Curtains Collection
+
+```javascript
+{
+  userId: "string",              // Owner identifier
+  name: "string",                // e.g., "Living Room - Main Window"
+  location: "string",            // e.g., "South wall, next to TV"
+  roomType: "string",            // living_room, bedroom, kitchen, etc.
+  curtainType: "string",         // vertical, horizontal, roller
+  position: number,              // 0-100 (0 = closed, 100 = open)
+  status: "string",              // opening, closing, stopped
+  createdAt: timestamp,          // Creation date
+  lastUpdated: timestamp         // Last position update
+}
+```
+
+---
+
+## 🎯 Roadmap
+
+### Short-term Enhancements
+
+- [ ] Schedule automation (open at sunrise, close at sunset)
+- [ ] Scene presets ("Movie Mode", "Good Morning", etc.)
+- [ ] Group controls (open all bedroom curtains at once)
+- [ ] Position history and analytics
+- [ ] Dark mode support
+
+### Medium-term Features
+
+- [ ] Voice control integration (Alexa, Google Home)
+- [ ] Geofencing automation (open when arriving home)
+- [ ] Weather-based suggestions (close on hot days)
+- [ ] Energy savings tracking
+- [ ] Multi-user family sharing
+
+### Long-term Vision
+
+- [ ] Integration with actual motorized curtains (ESP32, Arduino)
+- [ ] Machine learning for preference patterns
+- [ ] Smart home ecosystem integration
+- [ ] Commercial property management features
+- [ ] Professional installer marketplace
+
+---
+
+## 💡 Use Cases
+
+### Home Automation
+- Wake up naturally with gradual curtain opening
+- Protect furniture from sun damage
+- Maintain privacy without manual adjustment
+- Energy efficiency through temperature control
+
+### Smart Home Integration
+- Part of comprehensive home automation system
+- Coordinate with lighting and climate control
+- Security simulation when away from home
+
+### Accessibility
+- Remote control for mobility-challenged users
+- Voice command integration for hands-free operation
+- Scheduled operation for routine assistance
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+### How to Contribute
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👨‍💻 Author
+
+### **Angelo Roberto Xavier Pires**
+
+Software Development Student | React Native Developer | Smart Home Enthusiast
+
+📍 **Location:** Calgary, AB, Canada  
+📧 **Email:** [angepire@hotmail.com](mailto:angepire@hotmail.com)  
+💼 **GitHub:** [@AngeloRXP](https://github.com/AngeloRXP)  
+🔗 **LinkedIn:** [Connect with me](https://linkedin.com/in/your-profile)
+
+> *"From installing window treatments to programming smart curtain systems - I bring practical experience and technical innovation together. ShadeSync represents my vision of making homes more comfortable and efficient through intelligent automation."*
+
+### Other Projects
+
+- **[LeakGuard](https://github.com/AngeloRXP/LeakGuard)** - IoT Water Leak Detection System
+- More projects coming soon!
+
+---
+
+## 🙏 Acknowledgments
+
+- **Firebase** - For robust real-time infrastructure
+- **Expo** - For streamlined React Native development
+- **React Native Community** - For excellent libraries and support
+- **SAIT** - For comprehensive technical education
+
+---
+
+## 📞 Contact & Support
+
+### Questions or Feedback?
+
+- 📧 Email: [angepire@hotmail.com](mailto:angepire@hotmail.com)
+- 🐛 Issues: [GitHub Issues](https://github.com/AngeloRXP/ShadeSync/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/AngeloRXP/ShadeSync/discussions)
+
+### Hire Me!
+
+I'm currently seeking opportunities in:
+- React Native / Mobile Development
+- Full-stack JavaScript Development
+- IoT & Smart Home Solutions
+- Software Engineering (Junior/Intermediate)
+
+**Location:** Calgary, AB (open to remote)  
+**Availability:** Immediate
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project helpful, please give it a star!
+
+**Made with ❤️ and ☕ by Angelo Roberto Xavier Pires**
+
+*Bringing smart automation to every home, one curtain at a time* 🪟
+
+---
+
+[![GitHub Stars](https://img.shields.io/github/stars/AngeloRXP/ShadeSync?style=social)](https://github.com/AngeloRXP/ShadeSync/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/AngeloRXP/ShadeSync?style=social)](https://github.com/AngeloRXP/ShadeSync/network/members)
+[![GitHub Watchers](https://img.shields.io/github/watchers/AngeloRXP/ShadeSync?style=social)](https://github.com/AngeloRXP/ShadeSync/watchers)
+
+</div>

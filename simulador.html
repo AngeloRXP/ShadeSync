@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShadeSync - Curtain Simulator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 64px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+    }
+
+    .auth-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #7c3aed;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #6d28d9;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-secondary {
+      background: #f59e0b;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #d97706;
+    }
+
+    .btn-danger {
+      background: #64748b;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #475569;
+    }
+
+    .curtains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .curtain-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .curtain-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .curtain-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .curtain-icon {
+      font-size: 32px;
+      margin-right: 12px;
+    }
+
+    .curtain-info {
+      flex: 1;
+    }
+
+    .curtain-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .curtain-location {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .position-display {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .position-number {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .position-label {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .position-closed { color: #64748b; }
+    .position-partial { color: #f59e0b; }
+    .position-open { color: #10b981; }
+
+    .slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      outline: none;
+      margin-bottom: 20px;
+      -webkit-appearance: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7c3aed;
+      cursor: pointer;
+    }
+
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7c3aed;
+      cursor: pointer;
+      border: none;
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .quick-btn {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .quick-btn:hover {
+      background: #f8fafc;
+      border-color: #7c3aed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty-state {
+      background: white;
+      border-radius: 16px;
+      padding: 60px 40px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .empty-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .empty-text {
+      font-size: 16px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🪟</div>
+      <h1 class="title">ShadeSync</h1>
+      <p class="subtitle">Curtain Simulator - Control Panel</p>
+    </div>
+
+    <!-- Authentication -->
+    <div id="authSection" class="auth-card">
+      <h2 class="auth-title">Connect to Your Account</h2>
+      <div class="input-group">
+        <label for="userIdInput">Your User ID (UID)</label>
+        <input 
+          type="text" 
+          id="userIdInput" 
+          placeholder="Paste your Firebase UID here"
+        />
+      </div>
+      <button class="btn btn-primary" onclick="loadCurtains()">
+        Load My Curtains
+      </button>
+    </div>
+
+    <!-- Curtains Grid -->
+    <div id="curtainsSection" class="hidden">
+      <div id="curtainsGrid" class="curtains-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🪟</div>
+        <h3 class="empty-title">No curtains yet</h3>
+        <p class="empty-text">Add curtains in your mobile app to control them here</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    // Firebase Configuration
+    // REPLACE WITH YOUR FIREBASE CONFIG
+    const firebaseConfig = {
+  apiKey: "AIzaSyBh5v8yZFLdh1KP8N_ZrnyfQa7qCelu4ig",
+  authDomain: "leakguard-51b87.firebaseapp.com",
+  projectId: "leakguard-51b87",
+  storageBucket: "leakguard-51b87.firebasestorage.app",
+  messagingSenderId: "981177291948",
+  appId: "1:981177291948:web:14cd076ffb058130bb7b09"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ROOM_ICONS = {
+      living_room: '🛋️',
+      bedroom: '🛏️',
+      kitchen: '🍳',
+      bathroom: '🚿',
+      office: '💼',
+      dining_room: '🍽️',
+      other: '🏠'
+    };
+
+    let currentUserId = null;
+    let unsubscribe = null;
+
+    window.loadCurtains = async function() {
+      const userId = document.getElementById('userIdInput').value.trim();
+      
+      if (!userId) {
+        alert('Please enter your User ID');
+        return;
+      }
+
+      currentUserId = userId;
+      
+      // Hide auth, show curtains section
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('curtainsSection').classList.remove('hidden');
+
+      // Listen to curtains
+      const q = query(
+        collection(db, 'curtains'),
+        where('userId', '==', userId)
+      );
+
+      unsubscribe = onSnapshot(q, (snapshot) => {
+        const curtains = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+
+        displayCurtains(curtains);
+      });
+    };
+
+    function displayCurtains(curtains) {
+      const grid = document.getElementById('curtainsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (curtains.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      
+      grid.innerHTML = curtains.map(curtain => {
+        const icon = ROOM_ICONS[curtain.roomType] || ROOM_ICONS.other;
+        const positionClass = curtain.position === 0 ? 'position-closed' : 
+                             curtain.position === 100 ? 'position-open' : 
+                             'position-partial';
+        const positionLabel = curtain.position === 0 ? 'Closed' :
+                             curtain.position === 100 ? 'Open' :
+                             'Partial';
+
+        return `
+          <div class="curtain-card">
+            <div class="curtain-header">
+              <span class="curtain-icon">${icon}</span>
+              <div class="curtain-info">
+                <div class="curtain-name">${curtain.name}</div>
+                <div class="curtain-location">${curtain.location}</div>
+              </div>
+            </div>
+            
+            <div class="position-display">
+              <div class="position-number ${positionClass}">${curtain.position}%</div>
+              <div class="position-label">${positionLabel}</div>
+            </div>
+
+            <input 
+              type="range" 
+              min="0" 
+              max="100" 
+              step="10"
+              value="${curtain.position}"
+              class="slider"
+              onchange="updatePosition('${curtain.id}', this.value)"
+            />
+
+            <div class="quick-buttons">
+              <button class="quick-btn" onclick="updatePosition('${curtain.id}', 0)">
+                Close
+              </button>
+              <button class="quick-btn" onclick="updatePosition('${curtain.id}', 50)">
+                50%
+              </button>
+              <button class="quick-btn" onclick="updatePosition('${curtain.id}', 100)">
+                Open
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updatePosition = async function(curtainId, newPosition) {
+      try {
+        await updateDoc(doc(db, 'curtains', curtainId), {
+          position: parseInt(newPosition),
+          lastUpdated: new Date()
+        });
+      } catch (error) {
+        console.error('Error updating position:', error);
+        alert('Failed to update position');
+      }
+    };
+  </script>
+</body>
+</html>
